@@ -25,6 +25,7 @@ Board-Of-Quality-Control/
 ├── css/
 │   └── styles.css      # Custom dark obsidian theme, animations, scrollbars & focus states
 ├── js/
+│   ├── space.js        # Subtle deep-space starfield canvas with reduced-motion support
 │   ├── data.js         # 6 axes, 18 interleaved questions, 14 calibrated Colors & 16 characters
 │   ├── sigils.js       # 14 unique lore-inspired geometric SVG sigil definitions
 │   ├── scoring.js      # Pure 6D Euclidean vector math, normalization & URL param parsing

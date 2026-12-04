@@ -1,22 +1,64 @@
 /* =========================================================================
-   The Board of Quality Control — Custom Styles
+   The Board of Quality Control — Custom Styles & Orbital Space Motion
    ========================================================================= */
 
 body {
-  background-color: #0B0D12;
+  background-color: #080A0F;
   color: #E2E8F0;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(148, 163, 184, 0.05) 0%, transparent 45%);
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .font-cinzel {
   font-family: 'Cinzel', Georgia, serif;
 }
 
-/* Subtle fade-in animation for view transitions */
+/* =========================================================================
+   Deep-Space Atmospheric Backdrop & Orbital Geometry
+   ========================================================================= */
+.space-nebula {
+  background:
+    radial-gradient(ellipse 65% 50% at 14% 12%, rgba(212, 175, 55, 0.085) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 48% at 88% 82%, rgba(220, 38, 38, 0.065) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 45% at 52% 42%, rgba(59, 130, 246, 0.045) 0%, transparent 65%);
+  animation: nebulaBreath 18s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaBreath {
+  0% {
+    opacity: 0.78;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04) translate3d(0, -10px, 0);
+  }
+}
+
+.orbit-ring-slow {
+  transform-origin: 400px 400px;
+  animation: orbitSpin 120s linear infinite;
+}
+
+.orbit-ring-reverse {
+  transform-origin: 400px 400px;
+  animation: orbitSpinReverse 170s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+/* =========================================================================
+   View, Question & Component Micro-Motion
+   ========================================================================= */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -29,7 +71,128 @@ body {
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes questionReveal {
+  from {
+    opacity: 0.45;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-question-in {
+  animation: questionReveal 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glassmorphic surface polish for space depth */
+.glass-panel {
+  background-color: rgba(20, 24, 33, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle hover lift for cards */
+.space-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.space-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.38);
+  box-shadow: 0 10px 26px -12px rgba(212, 175, 55, 0.18);
+}
+
+/* Primary Gold CTA metallic light sweep */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold-shimmer:hover::after {
+  left: 140%;
+}
+
+/* Quiz progress bar subtle energy sheen */
+.progress-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: progressSweep 2.8s ease-in-out infinite;
+}
+
+@keyframes progressSweep {
+  0%   { transform: translateX(-100%); }
+  55%  { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Delicate orbital halo inside Dossier Sigil frame */
+.sigil-halo-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 12px;
+  border: 1px dashed currentColor;
+  opacity: 0.28;
+  pointer-events: none;
+  animation: sigilHaloPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes sigilHaloPulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.985); }
+  50%      { opacity: 0.42; transform: scale(1.015); }
+}
+
+/* Radar polygon gentle entrance */
+@keyframes radarReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.radar-animate-in {
+  transform-origin: 170px 155px;
+  animation: radarReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Custom scrollbar for modal and page */
@@ -39,7 +202,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0D12;
+  background: #080A0F;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -72,4 +235,28 @@ button:focus-visible {
 /* Crisp SVG sigil rendering */
 .sigil-svg {
   shape-rendering: geometricPrecision;
+}
+
+/* =========================================================================
+   Reduced Motion Accessibility
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .space-nebula,
+  .orbit-ring-slow,
+  .orbit-ring-reverse,
+  .progress-sheen::after,
+  .sigil-halo-ring,
+  .animate-fade-up,
+  .animate-question-in,
+  .radar-animate-in {
+    animation: none !important;
+  }
+
+  .space-card:hover {
+    transform: none;
+  }
+
+  .btn-gold-shimmer::after {
+    display: none;
+  }
 }

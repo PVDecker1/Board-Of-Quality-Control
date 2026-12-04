@@ -21,6 +21,7 @@
   // Application State
   // =========================================================================
   let currentQuestionIndex = 0;
+  let lastRenderedQuestionIndex = -1;
   let answers = new Array(QUESTIONS.length).fill(null);
   let currentUserVector = [50, 50, 50, 50, 50, 50];
   let currentResult = null;
@@ -90,6 +91,7 @@
   function startQuiz() {
     clearAutoAdvance();
     currentQuestionIndex = 0;
+    lastRenderedQuestionIndex = -1;
     answers = new Array(QUESTIONS.length).fill(null);
     clearScoresFromUrl();
     renderQuestion();
@@ -105,7 +107,15 @@
     document.getElementById('quiz-progress-label').textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
     document.getElementById('quiz-percent-label').textContent = `${pct}% Complete`;
     document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
-    document.getElementById('quiz-question-text').textContent = `"${q.text}"`;
+
+    const questionEl = document.getElementById('quiz-question-text');
+    questionEl.textContent = `"${q.text}"`;
+    if (lastRenderedQuestionIndex !== currentQuestionIndex) {
+      questionEl.classList.remove('animate-question-in');
+      void questionEl.offsetWidth;
+      questionEl.classList.add('animate-question-in');
+      lastRenderedQuestionIndex = currentQuestionIndex;
+    }
 
     const optionsContainer = document.getElementById('quiz-options');
     optionsContainer.innerHTML = '';
@@ -224,6 +234,7 @@
     // Custom Color Sigil Emblem
     const sigilWrap = document.getElementById('dossier-sigil-wrap');
     sigilWrap.style.borderColor = c.colorHex;
+    sigilWrap.style.color = c.textHex;
     sigilWrap.style.boxShadow = `0 0 24px ${c.glowRgba}`;
     renderSigilSvg('dossier-sigil-svg', c);
 
@@ -307,7 +318,7 @@
     notableGrid.innerHTML = '';
     c.notableCharacters.forEach(nc => {
       const cardEl = document.createElement('div');
-      cardEl.className = 'rounded-lg border border-slateborder/80 bg-slatecard/80 p-3.5';
+      cardEl.className = 'space-card rounded-lg border border-slateborder/80 bg-slatecard/80 p-3.5';
       cardEl.innerHTML = `
         <p class="font-cinzel text-xs font-bold" style="color: ${c.textHex}">${nc.name}</p>
         <p class="mt-1 text-xs leading-relaxed text-slate-300">${nc.note}</p>

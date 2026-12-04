@@ -25,32 +25,32 @@
     { value: 5, label: 'Strongly Agree',    key: '5' }
   ];
 
-  // 18 coworker-friendly questions interleaved across 3 rounds of 6 axes
+  // 18 subtly Red Rising-themed, coworker-friendly questions interleaved across 3 rounds of 6 axes
   // (3 questions per axis: 2 forward-scored, 1 reverse-scored; no adjacent axis repeats)
   const QUESTIONS = [
     // Round 1 (axes: 0, 1, 2, 3, 4, 5)
-    { text: "When a high-stakes project has no clear owner, I naturally step up to take command.", axis: 0, reverse: false },
-    { text: "I trust my gut instinct and emotional read of a situation more than a spreadsheet.", axis: 1, reverse: true },
-    { text: "If a rule or process gets in the way of the right outcome, I have no problem bending or ignoring it.", axis: 2, reverse: false },
-    { text: "I prefer environments where conflict is minimal and the pace stays steady and predictable.", axis: 3, reverse: true },
-    { text: "I can usually tell what someone in a meeting is actually thinking before they say a word.", axis: 4, reverse: false },
-    { text: "I prefer big-picture strategy and delegation over getting into the technical weeds myself.", axis: 5, reverse: true },
+    { text: "When a critical mission has no clear commander, I instinctively step forward to claim the helm.", axis: 0, reverse: false },
+    { text: "When the stakes are high, I trust my gut instinct and the pulse of the room over a cold tactical readout.", axis: 1, reverse: true },
+    { text: "If the rules of the game are rigged or broken, I'd rather change the paradigm than play politely within them.", axis: 2, reverse: false },
+    { text: "I'd rather live a steady, peaceful life under calm skies than test myself against an iron storm.", axis: 3, reverse: true },
+    { text: "In a room full of rivals and allies, I can read the hidden motives behind a smile before anyone speaks.", axis: 4, reverse: false },
+    { text: "I'd rather direct the grand campaign from the war room than spend my hours forging the tools myself.", axis: 5, reverse: true },
 
     // Round 2 (axes: 3, 0, 5, 1, 4, 2)
-    { text: "When everything goes sideways at the worst possible moment, I stay calm and lock in.", axis: 3, reverse: false },
-    { text: "I would rather master my own quiet corner of the world than compete for a seat at the top.", axis: 0, reverse: true },
-    { text: "I get deeply absorbed in building, fixing, designing, or perfecting something with my own hands or mind.", axis: 5, reverse: false },
-    { text: "In a heated debate, I focus on objective data and structural flaws rather than how everyone feels.", axis: 1, reverse: false },
-    { text: "I'd rather deliver a blunt, uncomfortable truth than spend energy managing someone's reaction.", axis: 4, reverse: true },
-    { text: "Clear hierarchy, chain of command, and established protocols make teams perform at their best.", axis: 2, reverse: true },
+    { text: "When the plan shatters under pressure and chaos erupts, my mind goes quiet and I lock in.", axis: 3, reverse: false },
+    { text: "I would rather build a good, quiet life in my own corner of the worlds than bleed for a seat at the apex.", axis: 0, reverse: true },
+    { text: "I lose track of time when I'm carving, building, tuning, or perfecting a creation with my own hands and mind.", axis: 5, reverse: false },
+    { text: "In a heated council, I look past speeches and emotion to pinpoint the structural flaws in the strategy.", axis: 1, reverse: false },
+    { text: "I'd rather cut straight to an unvarnished truth than spend energy softening the blow for fragile egos.", axis: 4, reverse: true },
+    { text: "A crisp chain of command, shared discipline, and proven doctrine are what keep a fleet from tearing itself apart.", axis: 2, reverse: true },
 
     // Round 3 (axes: 0, 4, 1, 3, 2, 5)
-    { text: "I am energized by ambitious, long-term goals—even when the odds are stacked against me.", axis: 0, reverse: false },
-    { text: "Building genuine trust and harmony between people is one of my strongest superpowers.", axis: 4, reverse: false },
-    { text: "I enjoy breaking complex, messy systems down into clean, predictable rules.", axis: 1, reverse: false },
-    { text: "I take pride in pushing through exhaustion or tough obstacles that would make others quit.", axis: 3, reverse: false },
-    { text: "I do my best work when given total freedom to improvise rather than following a strict playbook.", axis: 2, reverse: false },
-    { text: "Seeing a tangible, well-crafted result of my work matters more to me than public recognition.", axis: 5, reverse: false }
+    { text: "I am drawn to audacious, long-shot ambitions—especially when everyone else insists the climb is impossible.", axis: 0, reverse: false },
+    { text: "Earning deep loyalty and uniting rival factions under a shared cause is one of my greatest strengths.", axis: 4, reverse: false },
+    { text: "I love decoding tangled systems and mapping chaotic variables into clean, predictable patterns.", axis: 1, reverse: false },
+    { text: "I take quiet pride in enduring the kind of grind and adversity that would make most people break.", axis: 3, reverse: false },
+    { text: "I am at my sharpest when trusted to improvise off-script rather than march to someone else's playbook.", axis: 2, reverse: false },
+    { text: "Leaving behind a lasting, masterfully built piece of work matters far more to me than laurel wreaths or applause.", axis: 5, reverse: false }
   ];
 
   // All 14 Society Colors calibrated to balanced 6D target vectors

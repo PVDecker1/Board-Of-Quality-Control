@@ -113,22 +113,22 @@
       `;
     });
 
-    // 3. Dashed overlay polygon (Color Ideal or Character Match)
+    // 3. Dashed overlay polygon + 4. Solid user polygon with smooth entrance
     const targetPts = targetVector
       .map((v, i) => {
         const p = getPoint(i, v);
         return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       })
       .join(' ');
-    html += `<polygon points="${targetPts}" fill="none" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.75" />`;
-
-    // 4. Solid semi-transparent user polygon
     const userPts = userVector
       .map((v, i) => {
         const p = getPoint(i, v);
         return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       })
       .join(' ');
+
+    html += `<g class="radar-animate-in">`;
+    html += `<polygon points="${targetPts}" fill="none" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.75" />`;
     html += `<polygon points="${userPts}" fill="${colorObj.glowRgba}" stroke="${colorObj.textHex}" stroke-width="2.5" stroke-linejoin="round" />`;
 
     // 5. Interactive vertices (event listeners bound cleanly below)
@@ -144,6 +144,7 @@
                 fill="${colorObj.textHex}" stroke="#0B0D12" stroke-width="1.5" />
       `;
     });
+    html += `</g>`;
 
     svgEl.innerHTML = html;
 
